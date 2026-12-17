@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amigo Secreto</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Sorteio de amigo secreto</p>
+      <h1>Só você sabe quem tirou.</h1>
+      <p class="lede">Crie a sala, mande o link para o grupo e sorteie. Cada resultado é criptografado
+        com uma chave que só existe no aparelho da própria pessoa — nem quem organiza consegue ver.</p>
+    </header>
+
+    <section class="card">
+      <h2>Criar um sorteio</h2>
+      <form id="create-form" autocomplete="off">
+        <label for="room-name">Nome do grupo</label>
+        <input id="room-name" name="roomName" maxlength="60" required placeholder="Ex.: Família Silva 2026">
+
+        <label for="admin-name">Seu nome</label>
+        <input id="admin-name" name="adminName" maxlength="40" required placeholder="Como o grupo te conhece">
+        <p class="hint">Você organiza a sala e também participa do sorteio.</p>
+
+        <button type="submit" class="btn primary" id="create-btn">Criar sorteio</button>
+        <p class="error" id="create-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="steps">
+      <ol>
+        <li><strong>Crie a sala</strong> e copie o link de convite.</li>
+        <li><strong>Mande o link</strong> no grupo. Cada pessoa entra com o próprio nome.</li>
+        <li><strong>Sorteie</strong> quando todos tiverem entrado. Cada um abre só o seu resultado.</li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      Nomes guardados com RSA-3072 no servidor · resultados com RSA-OAEP + AES-256-GCM, abertos só no seu navegador.
+    </footer>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

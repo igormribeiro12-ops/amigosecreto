@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Sala · Amigo Secreto</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <p class="back"><a href="/">← Amigo Secreto</a></p>
+
+    <section id="loading" class="card muted-card">Carregando a sala…</section>
+
+    <section id="fatal" class="card" hidden>
+      <h2>Ops</h2>
+      <p id="fatal-msg"></p>
+      <a class="btn" href="/">Voltar ao início</a>
+    </section>
+
+    <div id="room" hidden>
+      <header class="room-head">
+        <p class="eyebrow" id="room-status"></p>
+        <h1 id="room-name"></h1>
+        <p class="lede" id="room-sub"></p>
+      </header>
+
+      <!-- Resultado (depois do sorteio) -->
+      <section id="result-section" class="card reveal-card" hidden>
+        <p class="eyebrow">Seu amigo secreto é</p>
+        <p class="reveal-name" id="result-name" aria-live="polite">• • •</p>
+        <button class="btn primary" id="reveal-btn">Revelar</button>
+        <p class="hint" id="result-hint">O resultado é aberto aqui no seu aparelho, com a sua chave privada.</p>
+        <p class="error" id="result-error" role="alert" hidden></p>
+      </section>
+
+      <!-- Entrar na sala -->
+      <section id="join-section" class="card" hidden>
+        <h2>Entrar no sorteio</h2>
+        <form id="join-form" autocomplete="off">
+          <label for="join-name">Seu nome</label>
+          <input id="join-name" name="name" maxlength="40" required placeholder="Como o grupo te conhece">
+          <button type="submit" class="btn primary" id="join-btn">Entrar</button>
+          <p class="error" id="join-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- Sorteio já feito e esta pessoa não está identificada -->
+      <section id="closed-section" class="card" hidden>
+        <h2>O sorteio já foi feito</h2>
+        <p>Se você participa, abra esta sala pelo <strong>seu link pessoal</strong> ou no aparelho
+          que usou para entrar. Por segurança, o resultado só abre com a chave que ficou guardada nele.</p>
+      </section>
+
+      <!-- Painel do administrador -->
+      <section id="admin-section" class="card admin-card" hidden>
+        <h2>Você organiza esta sala</h2>
+        <div id="admin-open">
+          <label for="invite-link">Link de convite — mande para o grupo</label>
+          <div class="copy-row">
+            <input id="invite-link" readonly>
+            <button class="btn" id="copy-invite">Copiar</button>
+          </div>
+          <button class="btn primary wide" id="draw-btn">Fazer o sorteio</button>
+          <p class="hint" id="draw-hint"></p>
+          <p class="error" id="admin-error" role="alert" hidden></p>
+        </div>
+        <p id="admin-drawn" hidden>Sorteio feito. Cada pessoa abre o próprio resultado nesta mesma sala —
+          você não tem acesso aos resultados dos outros.</p>
+      </section>
+
+      <!-- Participantes -->
+      <section class="card">
+        <h2>Participantes <span class="count" id="count"></span></h2>
+        <ul class="people" id="people"></ul>
+      </section>
+
+      <!-- Você -->
+      <section id="me-section" class="card muted-card" hidden>
+        <p>Você entrou como <strong id="me-name"></strong>.</p>
+        <details id="backup">
+          <summary>Abrir em outro aparelho</summary>
+          <p class="hint">Este é o <strong>seu</strong> link pessoal. Ele carrega a sua chave privada, então
+            <strong>não compartilhe com ninguém</strong>. Guarde-o (por exemplo, mande para você mesmo) para abrir
+            o resultado em outro celular ou se limpar os dados do navegador.</p>
+          <div class="copy-row">
+            <input id="personal-link" readonly>
+            <button class="btn" id="copy-personal">Copiar</button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/sala.js"></script>
+</body>
+</html>
