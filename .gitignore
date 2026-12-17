@@ -1,7 +1,7 @@
-target/
-data/
+node_modules/
+.vercel/
+.env*
 *.log
 .idea/
 .vscode/
-*.iml
 .DS_Store
