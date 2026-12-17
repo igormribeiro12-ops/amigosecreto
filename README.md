@@ -69,6 +69,17 @@ Para rodar os testes:
 
 Os dados ficam em `./data/` (banco e chave do servidor). Essa pasta está no `.gitignore`. Faça backup dela junto com a senha.
 
+### Publicando no Railway
+
+A Vercel **não serve** para este projeto: ela não roda servidores Java e não tem disco permanente para o banco. O Railway roda o `Dockerfile` do projeto.
+
+1. Em https://railway.com, clique em **New Project → Deploy from GitHub repo** e escolha `amigosecreto`. O Railway usa o `Dockerfile` sozinho.
+2. No serviço criado, abra **Variables** e adicione `AMIGO_KEY_PASSWORD` com uma senha forte. Guarde essa senha.
+3. Clique com o botão direito no serviço → **Attach Volume** e use o caminho **`/app/data`**. Sem o volume, o banco é apagado a cada novo deploy.
+4. Em **Settings → Networking**, clique em **Generate Domain**. O site fica em `https://<nome>.up.railway.app`.
+
+O mesmo `Dockerfile` funciona no Render, no Fly.io ou em qualquer VPS com Docker. Sempre monte um volume em `/app/data`.
+
 ### Em produção
 
 - **Use HTTPS.** O navegador só libera a criptografia (WebCrypto) em HTTPS ou em `localhost`.
